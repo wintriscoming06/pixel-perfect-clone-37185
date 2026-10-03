@@ -20,8 +20,8 @@ export const Route = createFileRoute("/settings")({
 const PREFS = ["Auto-generate captions on upload", "Suggest hooks for every clip", "Email me weekly insights", "Require approval before publishing"];
 
 function SettingsPage() {
-  const [name, setName] = useState("Jai Desai");
-  const [handle, setHandle] = useState("@jaicodes");
+  const [name, setName] = useState("");
+  const [handle, setHandle] = useState("");
   const [prefs, setPrefs] = useState<boolean[]>([true, true, false, true]);
   return (
     <>
