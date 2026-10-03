@@ -303,7 +303,7 @@ function Editor({ clip, onNext }: { clip: Clip; onNext: () => void }) {
           {EDIT_OPTS.map((o) => (
             <label key={o.k} className="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 hover:bg-muted/50">
               <span className="text-sm">{o.label}</span>
-              <Switch checked={opts[o.k]} onCheckedChange={(v) => setOpts((s) => ({ ...s, [o.k]: v }))} />
+              <Switch checked={!!opts[o.k]} onCheckedChange={(v) => setOpts((s) => ({ ...s, [o.k]: v }))} />
             </label>
           ))}
         </div>

@@ -38,7 +38,7 @@ function SettingsPage() {
           {PREFS.map((p, i) => (
             <label key={p} className="flex items-center justify-between rounded-xl px-2 py-3 hover:bg-muted/50">
               <span className="text-sm">{p}</span>
-              <Switch checked={prefs[i]} onCheckedChange={(v) => { setPrefs((s) => s.map((x, j) => (j === i ? v : x))); toast(`${p}: ${v ? "on" : "off"}`); }} />
+              <Switch checked={!!prefs[i]} onCheckedChange={(v) => { setPrefs((s) => s.map((x, j) => (j === i ? v : x))); toast(`${p}: ${v ? "on" : "off"}`); }} />
             </label>
           ))}
         </div>
