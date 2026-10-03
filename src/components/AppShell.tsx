@@ -46,13 +46,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav className="flex flex-col gap-1">{NAV.map((n) => <NavItem key={n.to} {...n} onClick={close} />)}</nav>
       <div className="mt-auto flex flex-col gap-1">
         {BOTTOM.map((n) => <NavItem key={n.to} {...n} onClick={close} />)}
-        <div className="mt-3 flex items-center gap-3 rounded-xl border border-sidebar-border bg-muted/50 p-3">
-          <div className="grid h-9 w-9 place-items-center rounded-full bg-gradient-primary text-sm font-semibold text-primary-foreground">JD</div>
-          <div className="min-w-0">
-            <div className="truncate text-sm font-medium">Jai Desai</div>
-            <div className="text-xs text-muted-foreground">Pro Creator</div>
-          </div>
-        </div>
       </div>
     </div>
   );
