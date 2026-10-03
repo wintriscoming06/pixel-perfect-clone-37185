@@ -78,7 +78,7 @@ function ScriptPage() {
           )}
           {res && !loading && (
             <div className="space-y-4">
-              <Card title="3 Hook Options" copy={res.hooks[hook]}>
+              <Card title="3 Hook Options" copy={res.hooks[hook] ?? ""}>
                 <div className="space-y-2">
                   {res.hooks.map((h, i) => (
                     <button key={h} onClick={() => setHook(i)} className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left text-sm transition ${hook === i ? "border-primary bg-primary/10" : "border-border hover:bg-muted/50"}`}>
@@ -88,7 +88,7 @@ function ScriptPage() {
                 </div>
               </Card>
               <Card title="Recommended Title" copy={res.title}><p className="font-display text-lg font-semibold">{res.title}</p></Card>
-              <Card title="Full Script" copy={res.script.replace(res.hooks[0], res.hooks[hook])}><pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-muted-foreground">{res.script.replace(res.hooks[0], res.hooks[hook])}</pre></Card>
+              <Card title="Full Script" copy={res.script.replace(res.hooks[0] ?? "", res.hooks[hook] ?? "")}><pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-muted-foreground">{res.script.replace(res.hooks[0] ?? "", res.hooks[hook] ?? "")}</pre></Card>
               <div className="grid gap-4 md:grid-cols-2">
                 <Card title="CTA" copy={res.cta}><p className="text-sm">{res.cta}</p></Card>
                 <Card title="Caption" copy={res.caption}><p className="text-sm">{res.caption}</p></Card>

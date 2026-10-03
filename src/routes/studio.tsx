@@ -58,13 +58,13 @@ function Studio() {
     const res = await analyzeVideo((p, s) => { setProgress(p); setStage(s); });
     setAnalysis(res);
     const c = await generateClipSuggestions();
-    setClips(c); setSelected(c[0]);
+    setClips(c); setSelected(c[0] ?? null);
     toast.success("Analysis complete — 5 high-value moments found");
   };
 
   const startRepurpose = async () => {
     go(4); setOutputs(null);
-    setOutputs(await repurposeContent(selected ?? clips[0]));
+    setOutputs(await repurposeContent((selected ?? clips[0])!));
   };
 
   return (
@@ -290,7 +290,7 @@ function Editor({ clip, onNext }: { clip: Clip; onNext: () => void }) {
   return (
     <div className="grid gap-6 lg:grid-cols-5">
       <div className="lg:col-span-3">
-        <Preview clip={clip} vertical={applied && ratio === "9:16"} captions={applied && opts.captions} />
+        <Preview clip={clip} vertical={applied && ratio === "9:16"} captions={applied && !!opts["captions"]} />
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex gap-2"><Tag>AI Suggested</Tag><Tag tone="info">Editable</Tag>{applied && <Tag tone="success">Creator Approved</Tag>}</div>
           <Btn disabled={!applied} onClick={onNext}>Repurpose <ArrowRight className="h-4 w-4" /></Btn>

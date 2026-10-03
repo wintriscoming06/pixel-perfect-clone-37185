@@ -32,7 +32,7 @@ export const TRANSCRIPT = [
 
 export const TOPICS = ["AI", "Programming", "Career", "Software Development", "Future of Work"];
 
-const toSec = (s: string) => { const [m, x] = s.split(":").map(Number); return m * 60 + x; };
+const toSec = (s: string) => { const [m = 0, x = 0] = s.split(":").map(Number); return m * 60 + x; };
 const mk = (id: number, title: string, start: string, end: string, score: number, hook: string, topic: string, reason: string): Clip =>
   ({ id, title, start, end, startSec: toSec(start), endSec: toSec(end), score, hook, topic, reason });
 
