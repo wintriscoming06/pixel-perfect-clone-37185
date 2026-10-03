@@ -364,7 +364,7 @@ function Repurpose({ outputs }: { outputs: Output[] | null }) {
           : list.map((o, i) => {
               const Icon = ICONS[o.platform] ?? FileText;
               return (
-                <div key={o.platform} className="glass lift flex flex-col rounded-2xl p-5 animate-in fade-in slide-in-from-bottom-4" style={{ animationDelay: `${i * 90}ms`, animationFillMode: "both" }}>
+                <div key={o.platform} className="glass lift flex flex-col rounded-2xl p-5 animate-in fade-in slide-in-from-bottom-4">
                   <div className="flex items-center gap-3">
                     <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-primary"><Icon className="h-4 w-4 text-primary-foreground" /></div>
                     <div className="flex-1"><div className="font-semibold">{o.platform}</div><div className="text-xs text-muted-foreground">Format: {o.format}</div></div>
